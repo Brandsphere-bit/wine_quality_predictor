@@ -22,6 +22,7 @@ _origins = [
     for o in os.getenv(
         "ALLOWED_ORIGINS",
         "http://localhost:5173,http://127.0.0.1:5173",
+        "https://wine-quality-predictor-gamma.vercel.app/"
     ).split(",")
     if o.strip()
 ]
