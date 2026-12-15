@@ -25,6 +25,7 @@ _origins = [
     ).split(",")
     if o.strip()
 ]
+_origins = [origin.rstrip("/") for origin in _origins]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_origins,
