@@ -1,7 +1,7 @@
 // Backend base URL.
 //  - `npm run dev` reads .env.development  -> http://localhost:8000
-//  - Vercel production build reads the API_URL environment variable
-const configured = import.meta.env.API_URL;
+//  - Vercel production build reads the VITE_API_URL environment variable
+const configured = import.meta.env.VITE_API_URL;
 
 export const API_URL = (configured || (import.meta.env.DEV ? "http://localhost:8000" : ""))
   .trim()
@@ -18,7 +18,7 @@ export class ApiError extends Error {
 async function request(path, options = {}) {
   if (!API_URL) {
     throw new ApiError(
-      "The backend address is not set. Add API_URL in your Vercel project settings and redeploy.",
+      "The backend address is not set. Add VITE_API_URL in your Vercel project settings and redeploy.",
       { kind: "config" }
     );
   }
